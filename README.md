@@ -1,9 +1,19 @@
 # tg-monitor
 
-Telegram monitoring service. **M0:** seed ingestion, risk-export validation,
-canonicalization, deduplication and the admission gate.
-**M1:** SQLite storage, approved-candidate resolution and checkpointed
-Telethon backfill. No live monitoring/events yet.
+Telegram monitoring service for approved public channels. **Status: M0–M3
+implemented.**
+
+- **M0:** seed ingestion, risk-export validation, canonicalization,
+  deduplication and the admission gate.
+- **M1:** SQLite storage, approved-candidate resolution and checkpointed
+  Telethon backfill.
+- **M2:** incremental sync, offline edit/delete rescan, live events,
+  tombstones, media hashing and alerts.
+- **M3:** deterministic alert rules, optional media archive, JSONL export
+  and the interval scheduler.
+
+No UI and no risk scoring. Monitoring requires a supplied entity score,
+`monitoring_eligibility=true`, and an approved Telegram candidate.
 
 ## Scope
 
@@ -97,10 +107,10 @@ Backfill every resolved channel, 100 messages per channel:
 python -m tgmonitor backfill --db local\tgmonitor.sqlite3 --limit 100
 ```
 
-Backfill resumes from `channels.last_message_id`; re-runs are idempotent at the
-`(entity_id, message_id)` level and create a version row when text changes.
+Backfill resumes from `channels.backfill_cursor`; re-runs are idempotent at the
+`(entity_id, message_id)` level and create a version row when text/media changes.
 A live smoke resolved `@telegram` and stored 5 messages, then stored the next
-5 on a second run with the checkpoint moving from 456 to 451.
+5 on a second run with the backfill cursor moving from 456 to 451.
 
 ## M2 incremental sync and live events
 
@@ -126,9 +136,10 @@ Behavior:
   tombstones, changed text/media creates a new `post_versions` row.
 - `watch` handles `NewMessage`, `MessageEdited`, `MessageDeleted` through one
   writer queue.
-- New/edited/deleted events create `alerts` rows.
-- Media hashing is opt-in (`--media hash`); files are never archived, only
-  hashed.
+- New/edited posts matching alert rules create `alerts` rows; deleted posts
+  create tombstones and deletion alerts.
+- Media hashing is opt-in (`--media hash`); files are never archived in that
+  mode, only hashed.
 
 ## M3 alerts, export and scheduling
 
@@ -169,6 +180,9 @@ error. For Windows, point Task Scheduler at the `--once` command and use a
 python -m unittest discover -s tests -t . -v
 ```
 
+46 tests pass; all use synthetic fixtures. No live Telegram account is needed
+for the suite.
+
 ## Current M0 result (local masked seed, 2026-11-28)
 
 - 450 seed rows → 441 raw unique entity-complaint pairs; 9 duplicate rows.
@@ -187,5 +201,10 @@ own status from `risk_score` + `monitoring_eligibility` + role.
 
 ## Next
 
-M3: alert rules, optional media archive/OCR handoff, scheduled incremental
-runs, and export for downstream analysis.
+M3 is complete. Remaining optional work:
+
+- alert routing to email/chat/dashboard instead of JSONL polling
+- OCR worker consuming `media_manifest.jsonl`
+- HTTP/API wrapper for an existing console
+- retention/redaction tooling for long-running deployments
+- non-Telegram platform adapters (Instagram/Facebook/YouTube/ShareChat)
