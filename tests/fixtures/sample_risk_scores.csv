@@ -1,0 +1,6 @@
+ack_no,entity_id,platform,canonical,raw_handle,entity_type,risk_score,risk_band,score_version,scored_at,scorer,role,platform_source,platform_confidence,confidence,reasons,complaint_ids
+SYN-001,28531f25184b4545,telegram,t.me/alpha_demo,t.me/alpha_demo,channel,72,review_only,risk/1,2026-11-29T10:00:00Z,risk/1,suspect,url,high,high,synthetic factor example,SYN-001
+SYN-002,c216424a2fbc8147,instagram,instagram.com/bright.example,https://www.instagram.com/bright.example/,profile,48,review_only,risk/1,2026-11-29T10:01:00Z,risk/1,unknown,url,high,medium,synthetic factor example,SYN-002
+SYN-003,782b9819378d4b57,telegram,t.me/relay_demo,@relay_demo,group,66,review_only,risk/1,2026-11-29T10:02:00Z,risk/1,unknown,narrative,medium,low,synthetic factor example,SYN-003
+SYN-004,4050fe69fb69184f,phone,9999999999,9999999999,identifier,30,low_review,risk/1,2026-11-29T10:03:00Z,risk/1,victim,inferred,medium,medium,synthetic factor example,SYN-004
+SYN-001,b6720bd835a10ff2,telegram,t.me/second_demo,t.me/second_demo,channel,41,review_only,risk/1,2026-11-29T10:04:00Z,risk/1,suspect,url,high,medium,synthetic factor example,SYN-001

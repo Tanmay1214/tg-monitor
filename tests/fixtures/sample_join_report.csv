@@ -1,0 +1,6 @@
+ack_no,raw_handle,platform,match_status,matched_entity_id,reason
+SYN-001,t.me/alpha_demo,telegram,matched,28531f25184b4545,score_for_exact_platform_and_canonical
+SYN-002,https://www.instagram.com/bright.example/,instagram,matched,c216424a2fbc8147,score_for_exact_platform_and_canonical
+SYN-003,@relay_demo,telegram,matched,782b9819378d4b57,score_for_exact_platform_and_canonical
+SYN-004,9999999999,phone,matched,4050fe69fb69184f,score_for_exact_platform_and_canonical
+SYN-001,t.me/second_demo,telegram,matched,b6720bd835a10ff2,score_for_exact_platform_and_canonical

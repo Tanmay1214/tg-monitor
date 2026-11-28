@@ -1,0 +1,10 @@
+# Local data, sessions and reports
+local/
+data/
+*.session
+*.session-journal
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc

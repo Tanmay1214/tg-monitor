@@ -1,0 +1,3 @@
+# M0 ingest uses only the Python standard library.
+# M1 collector:
+telethon==1.45.0

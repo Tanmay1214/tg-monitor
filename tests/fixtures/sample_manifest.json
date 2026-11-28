@@ -1,0 +1,25 @@
+{
+  "export_version": "risk-export/1",
+  "level": "entity",
+  "scale": "0-100",
+  "direction": "higher_is_riskier",
+  "scorer": "risk/1",
+  "generated_at": "2026-11-29T10:05:00Z",
+  "thresholds": {
+    "archive_below": 40,
+    "monitor_at_or_above": 65,
+    "priority_at_or_above": 85
+  },
+  "threshold_status": "proposed_not_calibrated_or_authorized",
+  "monitoring_eligibility": false,
+  "coverage": {
+    "total_seed_rows": 5,
+    "scored_seed_rows": 5,
+    "unscored_seed_rows": 0,
+    "ambiguous_seed_rows": 0,
+    "scored_entities": 5,
+    "unscored_candidates": 0,
+    "join_rows": 5,
+    "by_platform": {"instagram": 1, "phone": 1, "telegram": 3}
+  }
+}

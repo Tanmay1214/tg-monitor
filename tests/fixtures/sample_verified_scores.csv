@@ -1,0 +1,6 @@
+platform,canonical,risk_score,score_version,scored_at,entity_type,role,reasons,risk_band,match_confidence
+telegram,t.me/alpha_demo,72,risk/1,2026-11-29T10:00:00Z,channel,suspect,synthetic factor example,review_only,high
+instagram,instagram.com/bright.example,48,risk/1,2026-11-29T10:01:00Z,profile,unknown,synthetic factor example,review_only,medium
+telegram,t.me/relay_demo,66,risk/1,2026-11-29T10:02:00Z,group,unknown,synthetic factor example,review_only,low
+phone,9999999999,30,risk/1,2026-11-29T10:03:00Z,identifier,victim,synthetic factor example,low_review,medium
+telegram,t.me/second_demo,41,risk/1,2026-11-29T10:04:00Z,channel,suspect,synthetic factor example,review_only,medium

@@ -1,0 +1,6 @@
+Acknowledgement No,crime aditional information,State,District,Police Station,Id Number,ID Name,Category,Sub Category,Suspect Name,Date
+SYN-001,Synthetic report only,Demo,Demo,Demo,t.me/alpha_demo,Telegram,Demo,Demo,Redacted,2026-11-29
+SYN-002,Synthetic report only,Demo,Demo,Demo,https://www.instagram.com/bright.example/,Instagram,Demo,Demo,Redacted,2026-11-29
+SYN-003,Synthetic note says Telegram @relay_demo,Demo,Demo,Demo,@relay_demo,,Demo,Demo,Redacted,2026-11-29
+SYN-004,Synthetic phone reference,Demo,Demo,Demo,9999999999,Phone,Demo,Demo,Redacted,2026-11-29
+SYN-001,Second distinct entity in same synthetic complaint,Demo,Demo,Demo,t.me/second_demo,Telegram,Demo,Demo,Redacted,2026-11-29
